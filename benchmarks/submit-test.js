@@ -52,8 +52,8 @@ export default function (data) {
 
 export function handleSummary(data) {
   return {
-    stdout: textSummary(data, { indent: " ", enableCOlors: false }),
-    [`/scripts/results/before.submit-${RUN}.json`]: JSON.stringify(
+    stdout: textSummary(data, { indent: " ", enableColors: false }),
+    [`/scripts/results/before/submit-${RUN}.json`]: JSON.stringify(
       data,
       null,
       2,
