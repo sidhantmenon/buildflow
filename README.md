@@ -39,19 +39,14 @@ Client ──JWT──▶ api-service ──▶ PostgreSQL
 
 ## How to run
 
-**Prerequisites:** JDK 21, Docker Desktop
+**Prerequisites:** Docker Desktop
 
 ```powershell
-# 1. Start Postgres and RabbitMQ
-docker run --name buildflow-pg -e POSTGRES_PASSWORD=pass -e POSTGRES_DB=buildflow -p 5433:5432 -d postgres:16
-docker run -d --name buildflow-rabbit -p 5672:5672 -p 15672:15672 rabbitmq:3-management
-
-# 2. Start the API (terminal 1)
-.\mvnw.cmd -pl api-service spring-boot:run
-
-# 3. Start a worker (terminal 2)
-.\mvnw.cmd -pl worker-service spring-boot:run
+copy .env.example .env      # then fill in real values
+docker compose up --build -d --scale worker=3
 ```
+
+API: http://localhost:8080 · RabbitMQ UI: http://localhost:15672
 
 ## API
 

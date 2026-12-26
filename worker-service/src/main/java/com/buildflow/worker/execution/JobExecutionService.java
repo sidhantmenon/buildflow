@@ -20,7 +20,7 @@ public class JobExecutionService {
 
     private static final Logger log = LoggerFactory.getLogger(JobExecutionService.class);
 
-        private final JobRepository jobRepository;
+    private final JobRepository jobRepository;
     private final CommandRunner commandRunner;
     private final JobStatusCache jobStatusCache;
     private final JobMessagePublisher jobMessagePublisher;
