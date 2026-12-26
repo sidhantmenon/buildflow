@@ -70,8 +70,8 @@ API: http://localhost:8080 · RabbitMQ UI: http://localhost:15672
 
 ## Roadmap
 
-- [ ] Redis caching for job status
-- [ ] Retries with backoff + dead-letter queue
-- [ ] Worker heartbeats and crash recovery
-- [ ] Docker Compose with multiple workers
+- [x] Redis caching for job status
+- [x] Retries with backoff + dead-letter queue
+- [x] Worker heartbeats and crash recovery
+- [x] Docker Compose with multiple workers
 - [ ] Swagger docs and Actuator metrics
