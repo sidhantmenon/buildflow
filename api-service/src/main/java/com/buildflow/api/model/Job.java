@@ -49,6 +49,12 @@ public class Job {
     
     private String workerId;
 
+    @Column(insertable = false, updatable = false)
+    private Instant startedAt;
+
+    @Column(insertable = false, updatable = false)
+    private Instant finishedAt;
+
     public Job(String repoUrl, String branch, String command, User owner) {
         this.repoUrl = repoUrl;
         this.branch = branch;

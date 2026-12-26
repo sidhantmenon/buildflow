@@ -17,7 +17,9 @@ public record JobResponse(
         String output,
         String owner,
         Instant createdAt,
-        Instant updatedAt
+        Instant updatedAt,
+        Instant startedAt,
+        Instant finishedAt
 ) {
     public static JobResponse from(Job job) {
         return new JobResponse(
@@ -32,6 +34,8 @@ public record JobResponse(
                 job.getOutput(),
                 job.getOwner().getUsername(),
                 job.getCreatedAt(),
-                job.getUpdatedAt());
+                job.getUpdatedAt(),
+                job.getStartedAt(),
+                job.getFinishedAt());
     }
 }

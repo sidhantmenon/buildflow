@@ -52,5 +52,12 @@ class HappyPathIntegrationTest {
         assertThat((String) row.get("output")).contains("hello");
         assertThat(row.get("worker_id")).isNotNull();   // the Day 10 claim recorded who ran it
         assertThat(row.get("retry_count")).isEqualTo(0);
+
+                // 5. Day 13: the worker recorded when it started and finished, in that order
+        Map<String, Object> times = jdbcTemplate.queryForMap(
+                "SELECT started_at IS NOT NULL AS has_start, finished_at >= started_at AS in_order " +
+                "FROM jobs WHERE id = ?", JOB_ID);
+        assertThat(times.get("has_start")).isEqualTo(true);
+        assertThat(times.get("in_order")).isEqualTo(true);
     }
 }

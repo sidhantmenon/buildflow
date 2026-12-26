@@ -33,4 +33,8 @@ public class Job {
     private String workerId;
 
     private Instant updatedAt;
+    
+    private Instant startedAt;
+
+    private Instant finishedAt;
 }

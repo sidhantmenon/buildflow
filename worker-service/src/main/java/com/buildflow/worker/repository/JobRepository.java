@@ -19,7 +19,8 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Job j
-               SET j.status = :running, j.workerId = :workerId, j.updatedAt = :now
+               SET j.status = :running, j.workerId = :workerId, j.updatedAt = :now,
+                   j.startedAt = :now, j.finishedAt = null
              WHERE j.id = :id AND j.status = :pending
             """)
     int claim(@Param("id") Long id,
@@ -34,7 +35,7 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     @Query("""
             UPDATE Job j
                SET j.status = :status, j.output = :output,
-                   j.exitCode = :exitCode, j.updatedAt = :now
+                   j.exitCode = :exitCode, j.updatedAt = :now, j.finishedAt = :now
              WHERE j.id = :id
             """)
     int finish(@Param("id") Long id,
