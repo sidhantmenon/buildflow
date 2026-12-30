@@ -30,46 +30,52 @@ public interface JobRepository extends JpaRepository<Job, Long> {
               @Param("now") Instant now);
 
     // Save the final result.
+    // Save the final result, only if this worker still owns the job.
+    // Returns 0 if the job was taken away (re-queued and claimed by someone else).
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Job j
                SET j.status = :status, j.output = :output,
                    j.exitCode = :exitCode, j.updatedAt = :now, j.finishedAt = :now
-             WHERE j.id = :id
+             WHERE j.id = :id AND j.workerId = :workerId AND j.status = :running
             """)
     int finish(@Param("id") Long id,
                @Param("status") JobStatus status,
                @Param("output") String output,
                @Param("exitCode") Integer exitCode,
-               @Param("now") Instant now);
-               
-    /** Failed but has retries left: back to PENDING, count one more retry. */
+               @Param("now") Instant now,
+               @Param("workerId") String workerId,
+               @Param("running") JobStatus running);
+
+    /** Failed but has retries left: back to PENDING, count one more retry. Only if still ours. */
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Job j
                SET j.status = :pending, j.retryCount = j.retryCount + 1,
                    j.output = :output, j.exitCode = :exitCode, j.updatedAt = :now
-             WHERE j.id = :id
+             WHERE j.id = :id AND j.workerId = :workerId AND j.status = :running
             """)
     int scheduleRetry(@Param("id") Long id,
                       @Param("pending") JobStatus pending,
                       @Param("output") String output,
                       @Param("exitCode") Integer exitCode,
-                      @Param("now") Instant now);
-        
-                      
-    /** Worker shutting down: RUNNING -> PENDING without using a retry. */
+                      @Param("now") Instant now,
+                      @Param("workerId") String workerId,
+                      @Param("running") JobStatus running);
+
+    /** Worker shutting down: RUNNING -> PENDING without using a retry. Only if still ours. */
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Job j
                SET j.status = :pending, j.workerId = null, j.updatedAt = :now
-             WHERE j.id = :id AND j.status = :running
+             WHERE j.id = :id AND j.workerId = :workerId AND j.status = :running
             """)
     int release(@Param("id") Long id,
                 @Param("running") JobStatus running,
                 @Param("pending") JobStatus pending,
-                @Param("now") Instant now);
-}
+                @Param("now") Instant now,
+                @Param("workerId") String workerId);
+        }
