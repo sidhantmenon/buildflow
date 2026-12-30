@@ -9,13 +9,17 @@ import com.buildflow.api.dto.CreateJobRequest;
 import com.buildflow.api.dto.JobResponse;
 import com.buildflow.api.exception.JobNotFoundException;
 import com.buildflow.api.model.Job;
+import com.buildflow.api.model.OutboxMessage;
 import com.buildflow.api.model.User;
 import com.buildflow.api.repository.JobRepository;
+import com.buildflow.api.repository.OutboxRepository;
 import com.buildflow.api.repository.UserRepository;
-import org.springframework.context.ApplicationEventPublisher;
-import com.buildflow.api.event.JobCreatedEvent;
+import com.buildflow.api.config.RabbitConfig;
+import com.buildflow.api.model.OutboxMessage;
+import com.buildflow.api.repository.OutboxRepository;
 import java.util.Optional;
 import com.buildflow.api.cache.JobStatusCache;
+import com.buildflow.api.config.RabbitConfig;
 import com.buildflow.api.dto.JobStatusResponse;
 
 @Service
@@ -23,25 +27,26 @@ public class JobService {
 
     private final JobRepository jobRepository;
     private final UserRepository userRepository;
-    private final ApplicationEventPublisher eventPublisher;
+    private final OutboxRepository outboxRepository;
     private final JobStatusCache jobStatusCache;
 
     public JobService(JobRepository jobRepository, 
                       UserRepository userRepository,
-                      ApplicationEventPublisher eventPublisher,
+                      OutboxRepository outboxRepository,
                       JobStatusCache jobStatusCache) {
         this.jobRepository = jobRepository;
         this.userRepository = userRepository;
-        this.eventPublisher = eventPublisher;
+        this.outboxRepository = outboxRepository;
         this.jobStatusCache = jobStatusCache;
     }
 
-        @Transactional
+    @Transactional
     public JobResponse createJob(CreateJobRequest request, String username) {
         User owner = userRepository.findByUsername(username)
                 .orElseThrow(() -> new IllegalStateException("Logged-in user not found: " + username));
         Job saved = jobRepository.save(new Job(request.repoUrl(), request.branch(), request.command(), owner));
-        eventPublisher.publishEvent(new JobCreatedEvent(saved.getId()));
+        // Same transaction as the job: both rows are saved, or neither
+        outboxRepository.save(new OutboxMessage(saved.getId(), RabbitConfig.ROUTING_KEY));
         return JobResponse.from(saved);
     }
 

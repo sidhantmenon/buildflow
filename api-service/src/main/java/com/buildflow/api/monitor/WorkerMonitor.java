@@ -1,6 +1,5 @@
 package com.buildflow.api.monitor;
 
-import java.time.Instant;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -12,7 +11,6 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
-import com.buildflow.api.messaging.JobPublisher;
 import com.buildflow.api.model.Job;
 import com.buildflow.api.model.JobStatus;
 import com.buildflow.api.repository.JobRepository;
@@ -24,12 +22,12 @@ public class WorkerMonitor {
 
     private final JobRepository jobRepository;
     private final StringRedisTemplate redis;
-    private final JobPublisher jobPublisher;
+    private final JobRecoveryService jobRecoveryService;
 
-    public WorkerMonitor(JobRepository jobRepository, StringRedisTemplate redis, JobPublisher jobPublisher) {
+    public WorkerMonitor(JobRepository jobRepository, StringRedisTemplate redis, JobRecoveryService jobRecoveryService) {
         this.jobRepository = jobRepository;
         this.redis = redis;
-        this.jobPublisher = jobPublisher;
+        this.jobRecoveryService = jobRecoveryService;
     }
 
     @Scheduled(fixedRateString = "${monitor.check-interval-ms:30000}",
@@ -59,13 +57,9 @@ public class WorkerMonitor {
                 }
             }
 
-            if (!alive) {
-                int reset = jobRepository.requeue(job.getId(), JobStatus.RUNNING, JobStatus.PENDING, Instant.now());
-                if (reset == 1) {
-                    jobPublisher.publish(job.getId());
-                    log.warn("Worker {} is dead, re-queued job {}", workerId, job.getId());
-                }
+            if (!alive && jobRecoveryService.requeue(job.getId())) {
+                log.warn("Worker {} is dead, re-queued job {}", workerId, job.getId());
+            }
             }
         }
     }
-}

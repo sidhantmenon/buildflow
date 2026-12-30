@@ -15,16 +15,19 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.context.ApplicationEventPublisher;
+import com.buildflow.api.model.OutboxMessage;
+import com.buildflow.api.repository.OutboxRepository;
 
 import com.buildflow.api.dto.CreateJobRequest;
 import com.buildflow.api.dto.JobResponse;
 import com.buildflow.api.exception.JobNotFoundException;
+import com.buildflow.api.messaging.OutboxRelay;
 import com.buildflow.api.model.Job;
 import com.buildflow.api.model.JobStatus;
 import com.buildflow.api.model.Role;
 import com.buildflow.api.model.User;
 import com.buildflow.api.repository.JobRepository;
+import com.buildflow.api.repository.OutboxRepository;
 import com.buildflow.api.repository.UserRepository;
 import com.buildflow.api.service.JobService;
 
@@ -38,7 +41,7 @@ class JobServiceTest {
     private UserRepository userRepository;
 
     @Mock
-    private ApplicationEventPublisher eventPublisher;
+    private OutboxRepository outboxRepository;
 
     @InjectMocks
     private JobService jobService;
@@ -61,6 +64,8 @@ class JobServiceTest {
         ArgumentCaptor<Job> saved = ArgumentCaptor.forClass(Job.class);
         verify(jobRepository).save(saved.capture());
         assertThat(saved.getValue().getCommand()).isEqualTo("mvn test");
+
+                verify(outboxRepository).save(any(OutboxMessage.class));   // a message is queued with the job
     }
 
     @Test
@@ -84,5 +89,7 @@ class JobServiceTest {
         assertThatThrownBy(() -> jobService.createJob(request, "ghost"))
                 .isInstanceOf(IllegalStateException.class);
         verify(jobRepository, never()).save(any());
+
+                verify(outboxRepository, never()).save(any());              // and no message either
     }
 }
