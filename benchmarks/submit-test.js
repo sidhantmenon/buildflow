@@ -5,6 +5,7 @@ import { textSummary } from "https://jslib.k6.io/k6-summary/0.1.0/index.js";
 
 const BASE = __ENV.BASE_URL || "http://api:8080";
 const RUN = __ENV.RUN || "test";
+const LABEL = __ENV.LABEL || "before"; // results folder: before / after
 
 const submitDuration = new Trend("submit_duration", true);
 
@@ -53,7 +54,7 @@ export default function (data) {
 export function handleSummary(data) {
   return {
     stdout: textSummary(data, { indent: " ", enableColors: false }),
-    [`/scripts/results/before/submit-${RUN}.json`]: JSON.stringify(
+    [`/scripts/results/${LABEL}/submit-${RUN}.json`]: JSON.stringify(
       data,
       null,
       2,

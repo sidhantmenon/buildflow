@@ -1,0 +1,467 @@
+{
+    "test":  "worker-crash",
+    "date":  "2026-12-30T23:53:11",
+    "commit":  "15f2002",
+    "runs":  50,
+    "recovered":  50,
+    "lost":  0,
+    "neverStarted":  0,
+    "recoveryMinSec":  5.6,
+    "recoveryMedSec":  15.9,
+    "recoveryP95Sec":  20.5,
+    "recoveryMaxSec":  21.7,
+    "usedRetry":  0,
+    "overwritten":  "not possible in this test (killed worker cannot write)",
+    "rows":  [
+                 {
+                     "run":  1,
+                     "jobId":  12241,
+                     "killedWorker":  "4a1b6f04746f-e1f7582f",
+                     "newWorker":  "1085d8aa2e46-bee60dd9",
+                     "recoverySec":  15.6,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  2,
+                     "jobId":  12242,
+                     "killedWorker":  "4c01c680aebe-1e0c1b85",
+                     "newWorker":  "1085d8aa2e46-bee60dd9",
+                     "recoverySec":  15.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  3,
+                     "jobId":  12243,
+                     "killedWorker":  "4a1b6f04746f-1ddc2f36",
+                     "newWorker":  "1085d8aa2e46-bee60dd9",
+                     "recoverySec":  16.7,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  4,
+                     "jobId":  12244,
+                     "killedWorker":  "4c01c680aebe-b70de646",
+                     "newWorker":  "4a1b6f04746f-292a2d77",
+                     "recoverySec":  16.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  5,
+                     "jobId":  12245,
+                     "killedWorker":  "1085d8aa2e46-bee60dd9",
+                     "newWorker":  "4c01c680aebe-a8b82791",
+                     "recoverySec":  14.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  6,
+                     "jobId":  12246,
+                     "killedWorker":  "4a1b6f04746f-292a2d77",
+                     "newWorker":  "1085d8aa2e46-953bc049",
+                     "recoverySec":  14.2,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  7,
+                     "jobId":  12247,
+                     "killedWorker":  "4c01c680aebe-a8b82791",
+                     "newWorker":  "4a1b6f04746f-6d5f16d6",
+                     "recoverySec":  19.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  8,
+                     "jobId":  12248,
+                     "killedWorker":  "1085d8aa2e46-953bc049",
+                     "newWorker":  "4c01c680aebe-f2277c0d",
+                     "recoverySec":  18.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  9,
+                     "jobId":  12249,
+                     "killedWorker":  "4a1b6f04746f-6d5f16d6",
+                     "newWorker":  "4c01c680aebe-f2277c0d",
+                     "recoverySec":  11.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  10,
+                     "jobId":  12250,
+                     "killedWorker":  "1085d8aa2e46-c86b48b2",
+                     "newWorker":  "4c01c680aebe-f2277c0d",
+                     "recoverySec":  12.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  11,
+                     "jobId":  12251,
+                     "killedWorker":  "4a1b6f04746f-d067221d",
+                     "newWorker":  "4c01c680aebe-f2277c0d",
+                     "recoverySec":  17.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  12,
+                     "jobId":  12252,
+                     "killedWorker":  "1085d8aa2e46-8f102708",
+                     "newWorker":  "4a1b6f04746f-965756d9",
+                     "recoverySec":  11.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  13,
+                     "jobId":  12253,
+                     "killedWorker":  "4c01c680aebe-f2277c0d",
+                     "newWorker":  "4a1b6f04746f-965756d9",
+                     "recoverySec":  17.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  14,
+                     "jobId":  12254,
+                     "killedWorker":  "1085d8aa2e46-8e7da1bc",
+                     "newWorker":  "4c01c680aebe-dc016d6d",
+                     "recoverySec":  19.6,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  15,
+                     "jobId":  12255,
+                     "killedWorker":  "4a1b6f04746f-965756d9",
+                     "newWorker":  "4c01c680aebe-dc016d6d",
+                     "recoverySec":  12.2,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  16,
+                     "jobId":  12256,
+                     "killedWorker":  "1085d8aa2e46-60be4aad",
+                     "newWorker":  "4a1b6f04746f-3cd1f7f6",
+                     "recoverySec":  15.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  17,
+                     "jobId":  12257,
+                     "killedWorker":  "4c01c680aebe-dc016d6d",
+                     "newWorker":  "1085d8aa2e46-2cba926d",
+                     "recoverySec":  19.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  18,
+                     "jobId":  12258,
+                     "killedWorker":  "4a1b6f04746f-3cd1f7f6",
+                     "newWorker":  "1085d8aa2e46-2cba926d",
+                     "recoverySec":  13.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  19,
+                     "jobId":  12259,
+                     "killedWorker":  "4c01c680aebe-7c23ece7",
+                     "newWorker":  "4a1b6f04746f-bc5ba19b",
+                     "recoverySec":  18.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  20,
+                     "jobId":  12260,
+                     "killedWorker":  "1085d8aa2e46-2cba926d",
+                     "newWorker":  "4a1b6f04746f-bc5ba19b",
+                     "recoverySec":  13.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  21,
+                     "jobId":  12261,
+                     "killedWorker":  "4c01c680aebe-499b1d33",
+                     "newWorker":  "1085d8aa2e46-fe30384b",
+                     "recoverySec":  14.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  22,
+                     "jobId":  12262,
+                     "killedWorker":  "4a1b6f04746f-bc5ba19b",
+                     "newWorker":  "1085d8aa2e46-fe30384b",
+                     "recoverySec":  18.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  23,
+                     "jobId":  12263,
+                     "killedWorker":  "4c01c680aebe-d01a918a",
+                     "newWorker":  "4a1b6f04746f-15bd2c06",
+                     "recoverySec":  17.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  24,
+                     "jobId":  12264,
+                     "killedWorker":  "1085d8aa2e46-fe30384b",
+                     "newWorker":  "4c01c680aebe-ed782c98",
+                     "recoverySec":  21.7,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  25,
+                     "jobId":  12265,
+                     "killedWorker":  "4a1b6f04746f-15bd2c06",
+                     "newWorker":  "1085d8aa2e46-53b500e0",
+                     "recoverySec":  15.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  26,
+                     "jobId":  12266,
+                     "killedWorker":  "4c01c680aebe-ed782c98",
+                     "newWorker":  "1085d8aa2e46-53b500e0",
+                     "recoverySec":  19.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  27,
+                     "jobId":  12267,
+                     "killedWorker":  "4a1b6f04746f-af8c9ba0",
+                     "newWorker":  "4c01c680aebe-79bdb5bf",
+                     "recoverySec":  17.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  28,
+                     "jobId":  12268,
+                     "killedWorker":  "1085d8aa2e46-53b500e0",
+                     "newWorker":  "4a1b6f04746f-48745bc5",
+                     "recoverySec":  14.2,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  29,
+                     "jobId":  12269,
+                     "killedWorker":  "4c01c680aebe-79bdb5bf",
+                     "newWorker":  "1085d8aa2e46-3666d28c",
+                     "recoverySec":  15.9,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  30,
+                     "jobId":  12270,
+                     "killedWorker":  "4a1b6f04746f-48745bc5",
+                     "newWorker":  "4c01c680aebe-ee5484bf",
+                     "recoverySec":  14.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  31,
+                     "jobId":  12271,
+                     "killedWorker":  "1085d8aa2e46-3666d28c",
+                     "newWorker":  "4a1b6f04746f-95771b22",
+                     "recoverySec":  13.2,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  32,
+                     "jobId":  12272,
+                     "killedWorker":  "4c01c680aebe-ee5484bf",
+                     "newWorker":  "1085d8aa2e46-f7edb476",
+                     "recoverySec":  19.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  33,
+                     "jobId":  12273,
+                     "killedWorker":  "4a1b6f04746f-95771b22",
+                     "newWorker":  "4c01c680aebe-439aa063",
+                     "recoverySec":  16.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  34,
+                     "jobId":  12274,
+                     "killedWorker":  "1085d8aa2e46-f7edb476",
+                     "newWorker":  "4a1b6f04746f-a5407621",
+                     "recoverySec":  20.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  35,
+                     "jobId":  12275,
+                     "killedWorker":  "4c01c680aebe-439aa063",
+                     "newWorker":  "1085d8aa2e46-1b948a59",
+                     "recoverySec":  18.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  36,
+                     "jobId":  12276,
+                     "killedWorker":  "4a1b6f04746f-a5407621",
+                     "newWorker":  "4c01c680aebe-ffb56368",
+                     "recoverySec":  19.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  37,
+                     "jobId":  12277,
+                     "killedWorker":  "1085d8aa2e46-1b948a59",
+                     "newWorker":  "4a1b6f04746f-2b17b989",
+                     "recoverySec":  5.6,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  38,
+                     "jobId":  12278,
+                     "killedWorker":  "4c01c680aebe-ffb56368",
+                     "newWorker":  "4a1b6f04746f-2b17b989",
+                     "recoverySec":  17.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  39,
+                     "jobId":  12279,
+                     "killedWorker":  "1085d8aa2e46-70410732",
+                     "newWorker":  "4c01c680aebe-9c911997",
+                     "recoverySec":  14.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  40,
+                     "jobId":  12280,
+                     "killedWorker":  "4a1b6f04746f-2b17b989",
+                     "newWorker":  "1085d8aa2e46-94798503",
+                     "recoverySec":  13.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  41,
+                     "jobId":  12281,
+                     "killedWorker":  "4c01c680aebe-9c911997",
+                     "newWorker":  "4a1b6f04746f-3596ae14",
+                     "recoverySec":  20.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  42,
+                     "jobId":  12282,
+                     "killedWorker":  "1085d8aa2e46-94798503",
+                     "newWorker":  "4c01c680aebe-4bf557a4",
+                     "recoverySec":  17.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  43,
+                     "jobId":  12283,
+                     "killedWorker":  "4a1b6f04746f-3596ae14",
+                     "newWorker":  "1085d8aa2e46-1e4f7079",
+                     "recoverySec":  13.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  44,
+                     "jobId":  12284,
+                     "killedWorker":  "4c01c680aebe-4bf557a4",
+                     "newWorker":  "4a1b6f04746f-6e47d5a0",
+                     "recoverySec":  14.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  45,
+                     "jobId":  12285,
+                     "killedWorker":  "1085d8aa2e46-1e4f7079",
+                     "newWorker":  "4a1b6f04746f-6e47d5a0",
+                     "recoverySec":  18.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  46,
+                     "jobId":  12286,
+                     "killedWorker":  "4c01c680aebe-494814cb",
+                     "newWorker":  "1085d8aa2e46-d95e7929",
+                     "recoverySec":  12.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  47,
+                     "jobId":  12287,
+                     "killedWorker":  "4a1b6f04746f-6e47d5a0",
+                     "newWorker":  "1085d8aa2e46-d95e7929",
+                     "recoverySec":  18.6,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  48,
+                     "jobId":  12288,
+                     "killedWorker":  "4c01c680aebe-65bbafe4",
+                     "newWorker":  "4a1b6f04746f-827ac3a0",
+                     "recoverySec":  17.5,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  49,
+                     "jobId":  12289,
+                     "killedWorker":  "1085d8aa2e46-d95e7929",
+                     "newWorker":  "4c01c680aebe-de4950b4",
+                     "recoverySec":  13.3,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 },
+                 {
+                     "run":  50,
+                     "jobId":  12290,
+                     "killedWorker":  "4a1b6f04746f-827ac3a0",
+                     "newWorker":  "1085d8aa2e46-79d80d8a",
+                     "recoverySec":  15.4,
+                     "finalStatus":  "SUCCESS",
+                     "retryCount":  0
+                 }
+             ]
+}

@@ -1,0 +1,17 @@
+{
+    "test":  "rabbit-crash",
+    "date":  "2026-12-30T23:15:17",
+    "commit":  "15f2002",
+    "jobs":  1000,
+    "restartAt":  300,
+    "waitSeconds":  180,
+    "accepted":  1000,
+    "rejected":  0,
+    "statusCount":  {
+                        "SUCCESS":  1000
+                    },
+    "lost":  0,
+    "lostIds":  [
+
+                ]
+}
