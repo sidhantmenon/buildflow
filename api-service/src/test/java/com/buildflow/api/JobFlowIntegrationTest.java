@@ -52,7 +52,18 @@ class JobFlowIntegrationTest {
         assertThat(saved.getCommand()).isEqualTo("echo hello");
 
         // 3. Kitchen rail: did a message with this job's ID reach job.queue?
-        Object message = rabbitTemplate.receiveAndConvert(RabbitConfig.QUEUE, 5000);  // wait up to 5s
-        assertThat(message).isEqualTo(created.id().toString());
+                // Other tests' leftover messages may arrive first; wait for ours
+        assertThat(receiveUntil(created.id().toString(), 10_000)).isTrue();
+    }
+
+    private boolean receiveUntil(String expected, long timeoutMs) {
+        long deadline = System.currentTimeMillis() + timeoutMs;
+        while (System.currentTimeMillis() < deadline) {
+            Object message = rabbitTemplate.receiveAndConvert(RabbitConfig.QUEUE, 1000);
+            if (expected.equals(message)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

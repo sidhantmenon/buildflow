@@ -63,8 +63,19 @@ class OutboxIntegrationTest {
             docker.unpauseContainerCmd(rabbit.getContainerId()).exec();
         }
 
-        // 5. The relay retries and the message arrives
-        Object message = rabbitTemplate.receiveAndConvert(RabbitConfig.QUEUE, 20000);
-        assertThat(message).isEqualTo(jobId.toString());
+                // 5. The relay retries and our message arrives. Other tests' leftover messages may come first.
+        assertThat(receiveUntil(jobId.toString(), 20_000)).isTrue();
+    }
+
+    /** Take messages off job.queue until we see the expected one or time runs out. */
+    private boolean receiveUntil(String expected, long timeoutMs) {
+        long deadline = System.currentTimeMillis() + timeoutMs;
+        while (System.currentTimeMillis() < deadline) {
+            Object message = rabbitTemplate.receiveAndConvert(RabbitConfig.QUEUE, 1000);
+            if (expected.equals(message)) {
+                return true;
+            }
+        }
+        return false;
     }
 }

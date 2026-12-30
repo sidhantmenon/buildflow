@@ -36,5 +36,8 @@ jwt:
   expiration-ms: 3600000
 monitor:
   check-interval-ms: 30000
+  stuck-after-seconds: 660 # must be worker.job-timeout-seconds (600) + 1 minute
+  max-recoveries: 3
+
 outbox:
   poll-interval-ms: 500

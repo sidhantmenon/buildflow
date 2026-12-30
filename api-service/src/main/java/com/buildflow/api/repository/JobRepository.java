@@ -26,16 +26,32 @@ public interface JobRepository extends JpaRepository<Job, Long> {
     @EntityGraph(attributePaths = "owner")
     List<Job> findAll();
 
-    /** Dead worker's job: RUNNING -> PENDING, only if still RUNNING. Returns 1 if reset. */
+    /** Dead or stuck worker's job: RUNNING -> PENDING, only if still RUNNING. Counts the recovery. */
     @Transactional
     @Modifying(clearAutomatically = true)
     @Query("""
             UPDATE Job j
-               SET j.status = :pending, j.workerId = null, j.updatedAt = :now
+               SET j.status = :pending, j.workerId = null, j.updatedAt = :now,
+                   j.recoveryCount = j.recoveryCount + 1
              WHERE j.id = :id AND j.status = :running
             """)
     int requeue(@Param("id") Long id,
                 @Param("running") JobStatus running,
                 @Param("pending") JobStatus pending,
                 @Param("now") Instant now);
-}
+
+    /** Rescued too many times: RUNNING -> FAILED instead. Returns 1 if it gave up on the job. */
+    @Transactional
+    @Modifying(clearAutomatically = true)
+    @Query("""
+            UPDATE Job j
+               SET j.status = :failed, j.workerId = null, j.updatedAt = :now, j.output = :reason
+             WHERE j.id = :id AND j.status = :running AND j.recoveryCount >= :maxRecoveries
+            """)
+    int giveUp(@Param("id") Long id,
+               @Param("running") JobStatus running,
+               @Param("failed") JobStatus failed,
+               @Param("maxRecoveries") int maxRecoveries,
+               @Param("reason") String reason,
+               @Param("now") Instant now);
+        }

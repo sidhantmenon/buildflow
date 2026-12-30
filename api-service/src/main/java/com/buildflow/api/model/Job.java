@@ -46,6 +46,10 @@ public class Job {
     @ColumnDefault("0")
     @Column(nullable = false)
     private int retryCount;
+
+    @ColumnDefault("0")
+    @Column(nullable = false)
+    private int recoveryCount;      // times the monitor rescued this job (dead or stuck worker)
     
     private String workerId;
 

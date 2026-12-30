@@ -1,5 +1,6 @@
 package com.buildflow.api.cache;
 
+import com.buildflow.api.controller.AdminController;
 import java.time.Duration;
 import java.util.Map;
 import java.util.Optional;
@@ -49,6 +50,15 @@ public class JobStatusCache {
             redis.expire(key, TTL);
         } catch (DataAccessException e) {
             log.warn("Redis write failed for job {}: {}", jobId, e.getMessage());
+        }
+    }
+
+    /** Remove the cached entry, so the next status read goes to Postgres. */
+    public void evict(Long jobId) {
+        try {
+            redis.delete(key(jobId));
+        } catch (DataAccessException e) {
+            log.warn("redis delete failed for job {}: {}", jobId, e.getMessage());
         }
     }
 
