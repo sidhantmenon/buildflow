@@ -3,8 +3,8 @@ worker:
   max-output-chars: 65536
   max-retries: 3
   retry-delay-ms: 10000
-  heartbeat-interval-ms: 10000
-  heartbeat-ttl-seconds: 30
+  heartbeat-interval-ms: 5000
+  heartbeat-ttl-seconds: 15
 spring:
   application:
     name: worker-service
