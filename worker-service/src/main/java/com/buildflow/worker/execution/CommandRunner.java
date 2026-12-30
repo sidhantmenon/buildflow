@@ -1,9 +1,12 @@
 package com.buildflow.worker.execution;
 
 import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
 import java.nio.charset.Charset;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardOpenOption;
 import java.util.Comparator;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
@@ -12,6 +15,10 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
 import org.springframework.beans.factory.annotation.Value;
+
+import java.nio.ByteBuffer;
+import java.nio.channels.FileChannel;
+import java.nio.file.StandardOpenOption;
 
 @Component
 public class CommandRunner {
@@ -60,14 +67,33 @@ public class CommandRunner {
         }
     }
 
-    private String readTail(Path file) throws IOException {
+    // Read only the end of the log. Package-private so the unit test can call it.
+    String readTail(Path file) throws IOException {
         Charset charset = Charset.forName(System.getProperty("native.encoding", "UTF-8"));
-        String text = Files.readString(file, charset);
-        if (text.length() <= maxOutputChars) {
-            return text;
+        long maxBytes = (long) maxOutputChars * 4;     // a character is at most 4 bytes in UTF-8
+
+        try (FileChannel channel = FileChannel.open(file, StandardOpenOption.READ)) {
+            long size = channel.size();
+            long start = Math.max(0, size - maxBytes);  // skip everything before the tail
+            ByteBuffer buffer = ByteBuffer.allocate((int) (size - start));
+            channel.position(start);
+            while (buffer.hasRemaining() && channel.read(buffer) != -1) {
+                // keep reading until the buffer is full or the file ends
+            }
+
+            // new String(...) replaces invalid bytes with '\uFFFD' instead of throwing (fault 4).
+            // Postgres text columns reject NUL, so remove it (fault 3).
+            String text = new String(buffer.array(), 0, buffer.position(), charset)
+                    .replace("\u0000", "");
+
+            boolean truncated = start > 0 || text.length() > maxOutputChars;
+            if (text.length() > maxOutputChars) {
+                text = text.substring(text.length() - maxOutputChars);
+            }
+            return truncated
+                    ? "[buildflow] Output truncated, showing last " + maxOutputChars + " chars\n" + text
+                    : text;
         }
-        return "[buildflow] Output truncated, showing last " + maxOutputChars + " chars\n"
-                + text.substring(text.length() - maxOutputChars);
     }
 
     private void deleteQuietly(Path path) {
