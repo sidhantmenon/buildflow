@@ -31,6 +31,24 @@ Later commits up to `3b252be` changed only the benchmark scripts.
 | Recovery after a worker kill    | median **31 s**, p95 56.8 s, worst 59.1 s          |
 | Retries used up by a crash      | 0                                                  |
 
+## Results — after (30 Dec 2026)
+
+Service code at commit `15f2002`: outbox (Day 14), fencing, stuck-job check, recovery limit
+and faster heartbeats (Day 15), output fixes (Day 16). Same machine, same scripts, same settings.
+
+| Test                            | Before                    | After                               |
+| ------------------------------- | ------------------------- | ----------------------------------- |
+| Jobs lost in a RabbitMQ restart | 564 of 1,000              | **0 of 1,000** (3 of 3 runs)        |
+| Jobs lost after a worker kill   | 0 of 49                   | **0 of 50**                         |
+| Recovery after a worker kill    | median 31 s, worst 59.1 s | median **15.9 s**, worst **21.7 s** |
+| Retries used up by a crash      | 0                         | 0                                   |
+| Submit response time, median    | 14.4 ms                   | 21.6 ms                             |
+| Submit response time, p95       | 26.2 ms                   | 40.2 ms                             |
+
+- **RabbitMQ restart:** jobs submitted during the outage now wait in the outbox and are sent once RabbitMQ is back.
+- **Recovery:** heartbeat every 5 s with a 15 s expiry, and the monitor checks every 5 s, so worst case is about 15 + 5 s.
+- **Submit got slower:** each submit now writes two rows (job + outbox), and the relay (every 500 ms) and monitor (every 5 s) add background database work on the same laptop. Trade-off: about 7 ms of median latency for zero lost jobs.
+
 ### 1. Submit test — `submit-test.js`
 
 - k6 sends `POST /api/jobs` at a fixed 20 requests/second for 30 s (600 jobs), from inside the Compose network.
